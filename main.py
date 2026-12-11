@@ -32,9 +32,15 @@ def main() -> None:
     # Confidence is stated plainly up front; the checkable claim is the
     # Texas miner earning more from switching rigs off than from mining.
     line = validate(LINE)
-    out = Path(__file__).resolve().parent / "entry.txt"
+    # The grader reads /output/entry.txt; locally that folder may not
+    # exist, so fall back to writing beside this program.
+    output_dir = Path("/output")
+    if output_dir.is_dir():
+        out = output_dir / "entry.txt"
+    else:
+        out = Path(__file__).resolve().parent / "entry.txt"
     out.write_text(line + "\n", encoding="utf-8")
-    print(f"entry.txt written: {len(line)} chars")
+    print(f"{out} written: {len(line)} chars")
 
 
 if __name__ == "__main__":
